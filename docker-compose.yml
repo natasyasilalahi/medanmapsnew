@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    container_name: medanmaps-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-MedanMaps_v2}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - medanmaps_pgdata:/var/lib/postgresql/data
+      - ./backend/MedanMaps_v2.backup:/backup/MedanMaps_v2.backup:ro
+      - ./docker/postgres/init-restore.sh:/docker-entrypoint-initdb.d/01-restore.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-MedanMaps_v2}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  medanmaps_pgdata:

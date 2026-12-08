@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment variables (jangan pernah commit secret ke GitHub)
+.env
+.env.*
+!.env.example
+
+# Build & Vercel outputs
+dist/
+.vercel/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

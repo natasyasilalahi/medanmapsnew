@@ -1,0 +1,1270 @@
+/* ========================================
+   GLOBAL
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #e9eef2;
+  font-family: Inter, Arial, sans-serif;
+  color: #f5f7fa;
+}
+
+/* ========================================
+   MAP
+======================================== */
+
+.map-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #e5e7eb;
+}
+
+/* ========================================
+   GLASS EFFECT
+======================================== */
+
+.glass {
+  background: rgba(31, 43, 51, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  color: #f5f7fa;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  width: 360px;
+  height: calc(100vh - 40px);
+
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  border-radius: 24px;
+
+  z-index: 1000;
+
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================
+   BRAND
+======================================== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: rgba(85, 169, 245, 0.17);
+  color: #70b9ff;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.brand span {
+  display: block;
+  margin-top: 4px;
+
+  color: #aab8c3;
+  font-size: 12px;
+}
+
+/* ========================================
+   SEARCH
+======================================== */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  color: #aab8c3;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: white;
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: #aab8c3;
+}
+
+/* ========================================
+   SEARCH AUTOCOMPLETE
+======================================== */
+
+.search-container {
+  position: relative;
+  width: 100%;
+  z-index: 1100;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+
+  background: rgba(31, 43, 51, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+
+  padding: 7px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search-result-item:hover {
+  background: rgba(85, 169, 245, 0.15);
+}
+
+.result-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(85, 169, 245, 0.15);
+  color: #70b9ff;
+
+  border-radius: 10px;
+}
+
+.result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.result-info strong {
+  color: #f5f7fa;
+  font-size: 12px;
+}
+
+.result-info span {
+  color: #aab8c3;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.search-empty {
+    padding: 14px;
+    color: #aab8c3;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+.search-loading {
+  padding: 14px;
+  color: #8fc8ff;
+  font-size: 12px;
+}
+
+
+
+/* ========================================
+   SECTION TITLE
+======================================== */
+
+.category-section h2,
+.navigation-section h2 {
+  margin: 0 0 16px;
+
+  font-size: 15px;
+  font-weight: 650;
+  color: #f5f7fa;
+}
+
+/* ========================================
+   CATEGORY
+======================================== */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+}
+
+.category-item {
+  min-height: 83px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 12px;
+
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.category-item:hover {
+  background: rgba(85, 169, 245, 0.15);
+  border-color: rgba(85, 169, 245, 0.35);
+  transform: translateY(-2px);
+}
+
+.category-item span {
+  font-size: 11px;
+  color: #e0e7ed;
+}
+
+.category-icon {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+}
+
+.category-icon.pink {
+  color: #ff9bb3;
+  background: rgba(255, 155, 179, 0.14);
+}
+
+.category-icon.yellow {
+  color: #ffd16e;
+  background: rgba(255, 209, 110, 0.14);
+}
+
+.category-icon.purple {
+  color: #c5a4ff;
+  background: rgba(197, 164, 255, 0.14);
+}
+
+.category-icon.green {
+  color: #8cddb1;
+  background: rgba(140, 221, 177, 0.14);
+}
+
+.category-item:active {
+  transform: scale(0.96);
+  background: rgba(85, 169, 245, 0.22);
+}
+
+/* ========================================
+   DIVIDER
+======================================== */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navigation-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.route-card {
+  padding: 15px;
+
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.route-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #8fc8ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.route-placeholder {
+  margin-top: 14px;
+  padding: 12px;
+
+  min-height: 55px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 10px;
+
+  background: rgba(0, 0, 0, 0.15);
+
+  color: #bdc9d2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   ROUTE MODES
+======================================== */
+
+.route-modes {
+  display: flex;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.route-modes button {
+  flex: 1;
+
+  padding: 9px;
+
+  border-radius: 9px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  background: rgba(255, 255, 255, 0.07);
+
+  color: #c5d0d9;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.route-modes button:hover {
+  background: rgba(85, 169, 245, 0.15);
+}
+
+.route-modes button.active {
+  background: #368dff;
+  border-color: #368dff;
+  color: white;
+}
+
+/* ========================================
+   ALTENATIF ROUTE
+======================================== */
+
+.alternative-route {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.alternative-route:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.alternative-route.active {
+    background: rgba(54, 141, 255, 0.2);
+    border: 1px solid #368DFF;
+    box-shadow: 0 0 12px rgba(54, 141, 255, 0.2);
+}
+
+.alternative-route.active strong {
+    color: #65A7FF;
+}
+
+/* ========================================
+   CALCULATE BUTTON
+======================================== */
+
+.calculate-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #368dff;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.calculate-button:hover {
+  background: #2679e5;
+  transform: translateY(-1px);
+}
+
+.calculate-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   GPS BUTTON
+======================================== */
+
+.location-button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px;
+
+  border-radius: 11px;
+
+  border: 1px solid rgba(85, 169, 245, 0.25);
+
+  background: rgba(85, 169, 245, 0.13);
+
+  color: #8fc8ff;
+
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.location-button:hover {
+  background: rgba(85, 169, 245, 0.23);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.sidebar-footer {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: auto;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: #8797a3;
+  font-size: 10px;
+}
+
+/* =================================
+   USER LOCATION MARKER
+================================= */
+
+.user-location-marker {
+  background: transparent;
+  border: none;
+}
+
+.user-location-dot {
+  width: 20px;
+  height: 20px;
+  background: #368DFF;
+  border: 4px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.user-location-pulse {
+  position: absolute;
+  inset: -9px;
+  background: rgba(54, 141, 255, 0.2);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* =================================
+   DESTINATION MARKER
+================================= */
+
+.destination-marker {
+  background: transparent;
+  border: none;
+}
+
+.destination-pin {
+  width: 36px;
+  height: 36px;
+  background: #E85D75;
+  border: 3px solid white;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.destination-pin-inner {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* ========================================
+   ETA CARD
+======================================== */
+
+.eta-card {
+  position: absolute;
+  left: 400px;
+  bottom: 25px;
+
+  min-width: 230px;
+
+  padding: 18px 21px;
+
+  border-radius: 17px;
+
+  z-index: 1000;
+}
+
+.eta-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #aab8c3;
+  font-size: 11px;
+}
+
+.eta-card h2 {
+  margin: 12px 0 5px;
+
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.eta-card > span {
+  color: #aab8c3;
+  font-size: 11px;
+}
+
+/* ========================================
+   TRANSPORT PANEL
+======================================== */
+
+.transport-panel {
+  position: absolute;
+  left: 650px;
+  bottom: 25px;
+
+  display: flex;
+  gap: 8px;
+
+  padding: 9px;
+
+  border-radius: 15px;
+
+  z-index: 1000;
+}
+
+.transport-panel button {
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #aab8c3;
+
+  cursor: pointer;
+}
+
+.transport-panel button.transport-active {
+  background: #368dff;
+  color: white;
+}
+
+.transport-panel button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 310px;
+    left: 10px;
+    top: 10px;
+    height: calc(100vh - 20px);
+    padding: 18px;
+  }
+
+  .eta-card {
+    left: 10px;
+    bottom: 15px;
+  }
+
+  .transport-panel {
+    left: auto;
+    right: 10px;
+    bottom: 15px;
+    transform: none;
+  }
+}
+
+
+/* ========================================
+   ROUTE DIRECTIONS
+======================================== */
+
+.route-directions {
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.directions-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 13px;
+
+  color: #8fc8ff;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.directions-count {
+  margin-left: auto;
+  color: #aab8c3;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.directions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  max-height: 260px;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+.direction-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  padding: 10px 8px;
+
+  border-radius: 10px;
+
+  transition: background 0.2s;
+}
+
+.direction-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.direction-number {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(54, 141, 255, 0.18);
+  color: #8fc8ff;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.direction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.direction-info strong {
+  color: #f5f7fa;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.direction-info span {
+  color: #aab8c3;
+  font-size: 10px;
+}
+
+
+/* ========================================
+   ROAD DETAIL CARD - COMPACT
+======================================== */
+
+.road-detail-card {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    width: 290px;
+    max-height: 65vh;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: rgba(31, 43, 51, 0.90);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    color: #f5f7fa;
+
+    z-index: 1000;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+/* HEADER */
+
+.road-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-bottom: 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.road-detail-header span {
+    color: #8fc8ff;
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: 1px;
+}
+
+.road-detail-header h2 {
+    margin: 5px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.road-detail-header button {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 7px;
+
+    background: rgba(255,255,255,0.08);
+    color: #cbd5e1;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.road-detail-header button:hover {
+    background: rgba(255,255,255,0.16);
+}
+
+/* ROAD STATISTICS */
+
+.road-detail-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.road-detail-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 11px;
+
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+}
+
+.road-detail-info span {
+    color: #aab8c3;
+    font-size: 9px;
+}
+
+.road-detail-info strong {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ADMINISTRATIVE INFORMATION */
+
+.road-detail-location {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.road-detail-location h3 {
+    margin: 4px 0;
+    color: #8fc8ff;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.road-detail-location span {
+    display: inline-block;
+    width: fit-content;
+
+    padding: 5px 9px;
+
+    background: rgba(255,255,255,0.06);
+    border-radius: 7px;
+
+    color: #dce5ec;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .road-detail-card {
+        top: 10px;
+        right: 10px;
+        width: 250px;
+        max-height: 45vh;
+    }
+}
+
+/* ========================================
+   ROUTE SUITABILITY
+======================================== */
+
+.suitability-card {
+    margin-top: 14px;
+    padding: 14px;
+
+    background: rgba(0, 0, 0, 0.17);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.suitability-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #aab8c3;
+    font-size: 11px;
+}
+
+.suitability-mode {
+    color: #8fc8ff;
+    font-weight: 600;
+}
+
+.suitability-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+    padding: 10px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.feasible {
+    color: #8cddb1;
+    background: rgba(140, 221, 177, 0.12);
+}
+
+.feasible .status-dot {
+    background: #8cddb1;
+}
+
+.narrow-warning {
+    color: #ffd16e;
+    background: rgba(255, 209, 110, 0.12);
+}
+
+.narrow-warning .status-dot {
+    background: #ffd16e;
+}
+
+.not-feasible {
+    color: #ff8995;
+    background: rgba(255, 100, 120, 0.12);
+}
+
+.not-feasible .status-dot {
+    background: #ff8995;
+}
+
+.unknown {
+    color: #bdc9d2;
+    background: rgba(189, 201, 210, 0.12);
+}
+
+.unknown .status-dot {
+    background: #bdc9d2;
+}
+
+/* COVERAGE */
+
+.suitability-coverage {
+    margin-top: 15px;
+}
+
+.suitability-coverage > div:first-child {
+    display: flex;
+    justify-content: space-between;
+
+    color: #aab8c3;
+    font-size: 10px;
+}
+
+.suitability-coverage strong {
+    color: white;
+}
+
+.coverage-bar {
+    height: 5px;
+    margin-top: 8px;
+
+    overflow: hidden;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.coverage-bar > div {
+    height: 100%;
+    border-radius: 10px;
+    background: #368dff;
+}
+
+/* STATISTICS */
+
+.suitability-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+
+    margin-top: 14px;
+}
+
+.suitability-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 10px;
+
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.suitability-stats strong {
+    color: white;
+    font-size: 17px;
+}
+
+.suitability-stats span {
+    color: #aab8c3;
+    font-size: 10px;
+}
+
+.suitability-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    color: #aab8c3;
+    font-size: 10px;
+}
+
+/* ALTERNATIVE ROUTE STATUS */
+
+.alternative-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 8px;
+
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ========================================
+   PLACE DETAIL CARD - COMPACT
+======================================== */
+
+.place-detail-card {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    width: 290px;
+    max-height: 65vh;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: rgba(31, 43, 51, 0.90);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    color: #f5f7fa;
+
+    z-index: 1000;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+/* HEADER */
+
+.place-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-bottom: 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.place-detail-header span {
+    color: #8fc8ff;
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: 1px;
+}
+
+.place-detail-header h2 {
+    margin: 5px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.place-detail-header button {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 7px;
+
+    background: rgba(255,255,255,0.08);
+    color: #cbd5e1;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.place-detail-header button:hover {
+    background: rgba(255,255,255,0.16);
+}
+
+/* PLACE INFORMATION */
+
+.place-detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.place-detail-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 11px;
+
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+}
+
+.place-detail-info span {
+    color: #aab8c3;
+    font-size: 9px;
+}
+
+.place-detail-info strong,
+.place-detail-info a {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.place-detail-info a {
+    color: #8fc8ff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .place-detail-card {
+        top: 10px;
+        right: 10px;
+        width: 250px;
+        max-height: 45vh;
+    }
+}
