@@ -1,5 +1,4 @@
-const API_URL =
-    import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+import { API_URL } from "../config/api";
 
 // GET CONNECTED PARTS WITHIN MAP BOUNDS
 export const getConnectedRoadParts = async (bounds) => {

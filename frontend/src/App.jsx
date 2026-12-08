@@ -7,7 +7,7 @@ import {getRoadGeometryByName} from "./services/roadService";
 import "leaflet/dist/leaflet.css";
 import "./App.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+import { API_URL } from "./config/api";
 
 import L from "leaflet";
 
